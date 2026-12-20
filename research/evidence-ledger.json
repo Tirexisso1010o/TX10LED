@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_reviewed": "2026-11-25",
+  "last_reviewed": "2026-12-20",
   "entries": [
     {
       "id": "E-001",
@@ -1999,6 +1999,97 @@
       "evidence": "The r/switch2hacks announcement says multiple 23.0.1 users report supernag on SmileBASIC 4 and Civilization VII, that it forces an update to 23.5.0, and that maintenance mode does not clear it. Switchbrew says dauth began requiring 23.5.0 around 2026-11-16.",
       "limitations": "The reports are about Switch 2 titles; the target is a Switch 1 OLED. The shared ns:vm mechanism and the local browser refusal make the same explanation likely, but the exact trigger is unproven.",
       "last_reviewed": "2026-11-25"
+    },
+    {
+      "id": "E-145",
+      "claim": "Firmware 23.6.0 was released on 2026-12-10 and further hardens fs: Path/FspPath commands require a NUL terminator within the first 0x300 bytes, fsp-srv SetCurrentProcess is allowed only once, and the kernel blocks sm-handle leaks; dauth requires 23.6.0 as of about 2026-12-17. The 23.5.0 PathNormalizer fix remains, so 23.0.1 is still the last vulnerable firmware for that bug.",
+      "status": "VERIFIED",
+      "confidence": "high",
+      "scope": "Public patch notes and news; 23.6.0 was not installed on the target.",
+      "sources": [
+        "switchbrew-23.6.0",
+        "gbatemp-23.6.0",
+        "bettergaming-switch2-status"
+      ],
+      "evidence": "Switchbrew's 23.6.0 page says the FS and Loader KIPs and the kernel were updated; fs now verifies a NUL terminator in the first 0x300 bytes and uses a one-time SetCurrentProcess atomic field; the kernel's KSession change discards copy/move handles once a named-port session is connected, blocking sm-handle leaks. The page says dauth required 23.6.0 as of about 2026-12-17. GBAtemp's release article repeats that the fs exploit is only available at or below 23.0.1 and that SmileBASIC 4 reportedly still runs on newer firmware but with patched fs and userland-only homebrew.",
+      "limitations": "The wiki is community documentation; the target remains on 23.0.1 and no update was performed.",
+      "last_reviewed": "2026-12-20"
+    },
+    {
+      "id": "E-146",
+      "claim": "Atmosph\u00e8re 1.12.3 and hekate 6.5.6 support 23.6.0; firmware 23.5.0-23.6.0 expects 25 anti-downgrade fuses, so a console that installed 23.5.0 or later cannot return to 23.0.1 normally.",
+      "status": "VERIFIED",
+      "confidence": "high",
+      "scope": "Firmware compatibility and fuse table only.",
+      "sources": [
+        "atmosphere-release-1.12.3",
+        "hekate-release-v6.5.6",
+        "switchbrew-fuses"
+      ],
+      "evidence": "Atmosph\u00e8re 1.12.3 adds basic support for 23.6.0 and was re-released on 2026-12-13 to fix a non-exFAT emuMMC patch failure. hekate 6.5.6 lists 'Latest HOS supported: 23.6.0' and emuMMC support. Switchbrew's anti-downgrade table lists 23.5.0-23.6.0 as expecting 25 fuses.",
+      "limitations": "Firmware support is not an entry point. The target has not been updated.",
+      "last_reviewed": "2026-12-20"
+    },
+    {
+      "id": "E-147",
+      "claim": "BedROP, bedropFS-kaihen, and bedropLND-nx1 are Switch 2 Minecraft entrypoint/tooling; they require a modded Switch 1 host and/or a Switch 2 with Minecraft Bedrock 1.26.62, and bedropFS warns of brick risk. None targets a Switch 1 or provides a no-save OLED entry.",
+      "status": "VERIFIED",
+      "confidence": "high",
+      "scope": "Read-only repository review on 2026-12-20; no Minecraft hardware or execution.",
+      "sources": [
+        "falsidge-bedrop-repository",
+        "bedropfs-kaihen-repository",
+        "bedropLND-nx1-repository",
+        "bettergaming-switch2-status"
+      ],
+      "evidence": "bedROP's README requires a modded Switch with Minecraft and a Switch 2 with Minecraft Bedrock 26.62, and installs a payload resource pack over local wireless. bedropFS-kaihen is tested on Switch 2 23.0.1 with Minecraft 1.26.62 and bedROP, and warns that failed waves write at unknown heap addresses. bedropLND-nx1 is a Switch 1 homebrew host that delivers the pack to a Switch 2; it requires a homebrew-enabled Switch 1, not a stock OLED.",
+      "limitations": "Primary repos confirm the requirements; the status page's Jinkies/Seed7 claims are secondary and were not independently reproduced.",
+      "last_reviewed": "2026-12-20"
+    },
+    {
+      "id": "E-148",
+      "claim": "CivSwitchFS's safer/deterministic fs code was updated through 2026-12-14 but has no finished release; a reported 'Solanum' 500-run method and the Jinkies/Seed7 entries remain Switch 2-only or require an existing exploit. None is a Switch 1 fs package.",
+      "status": "PARTIALLY VERIFIED",
+      "confidence": "medium",
+      "scope": "Primary commit history for CivSwitchFS; secondary status page for Solanum/Jinkies/Seed7.",
+      "sources": [
+        "civswitchfs-repository",
+        "bettergaming-switch2-status"
+      ],
+      "evidence": "CivSwitchFS commits include 'Make the wave deterministic' on 2026-12-07 and 'Last dance' on 2026-12-14; the README still warns of brick risk and exposes a full fsp-srv handle on Switch 2 23.0.1. The status page reports a Solanum 500-run method (not released), Nerisma's safer Civ 7 code (no release), Jinkies starting kaiHEN from a Jinki Resurrection save only after another way in, and Seed7 using a hacked Switch 1 to send the exploit to a Switch 2.",
+      "limitations": "The Solanum/Jinkies/Seed7 claims come from a secondary aggregator and were not independently verified; all remain Switch 2-oriented.",
+      "last_reviewed": "2026-12-20"
+    },
+    {
+      "id": "E-149",
+      "claim": "The December 2026 sweep found no new public Switch 1 fs package, ns1jb port, no-save entry point, or stock supernag clearance; pepsipu's ns2jb remains Switch 2-only and last active 2026-11-16, and SmileBASIC 4 is still reported to run on 23.5/23.6 only with patched fs and userland limits.",
+      "status": "VERIFIED",
+      "confidence": "high",
+      "scope": "Read-only GitHub/GitLab and news sweep through 2026-12-20.",
+      "sources": [
+        "ns2jb-repository",
+        "gbatemp-23.6.0",
+        "bettergaming-switch2-status"
+      ],
+      "evidence": "GitHub and GitLab searches for ns1jb, Switch 1 fs exploit, and Switch 1 23.0.1 returned no new package; the pepsipu ns2jb project still has only a main branch and engine/switch2 and last activity on 2026-11-16. GBAtemp reports SmileBASIC 4 still runs on newer firmware but the fs bug is patched, leaving userland-only homebrew. No new stock supernag clearance was found.",
+      "limitations": "Absence of a public package is not proof that no private port exists.",
+      "last_reviewed": "2026-12-20"
+    },
+    {
+      "id": "E-150",
+      "claim": "Firmware 23.6.0 also refreshed BrowserDll/webkit_wkc and the systemWeb/openWeb applets; the target remains on 23.0.1 and its browser is supernagged, so this does not create a reachable Switch 1 browser path or a supernag clearance.",
+      "status": "PARTIALLY VERIFIED",
+      "confidence": "medium",
+      "scope": "Public patch notes plus the existing supernag mechanism; no console test.",
+      "sources": [
+        "switchbrew-23.6.0",
+        "bettergaming-switch2-status",
+        "gbatemp-captive-portals-supernag",
+        "gag-order-repository"
+      ],
+      "evidence": "Switchbrew's 23.6.0 page lists BrowserDll ('/nro/netfront/core_3/Default/cfi_nncfi/webkit_wkc.nro.lz4') and the systemWeb/openWeb applets as updated. The status page reports no new fs bug and no full jailbreak on 23.5/23.6. The target is still on 23.0.1 and its web applets are blocked by the supernag, so the 23.6.0 browser refresh is not reachable.",
+      "limitations": "No 23.6.0 console test and no analysis of the new browser binary; the update's security content is unverified.",
+      "last_reviewed": "2026-12-20"
     }
   ]
 }

@@ -1087,7 +1087,7 @@
   "kind": "repository",
   "url": "https://github.com/ouncebrew/kaihen",
   "retrieved_at": "2026-11-25",
-  "snapshot": "Repository pushed 2026-11-24. README describes a Switch 2 homebrew environment and minimal CFW with full system/NAND access; kaiHEN 20261123 uses an sdcard/ release layout.",
+  "snapshot": "Repository pushed 2026-12-19. README describes a Switch 2 homebrew environment and minimal CFW with full system/NAND access; kaiHEN 20261123 uses an sdcard/ release layout.",
   "license": "GPL-2.0-only with exemptions; cited, not redistributed.",
   "notes": "Switch 2 only; started by Switch 2 acquisition tools, not a Switch 1 entry point."
 },
@@ -1098,7 +1098,7 @@
   "kind": "repository",
   "url": "https://github.com/Malev0/seedsow-fs-kaihen",
   "retrieved_at": "2026-11-25",
-  "snapshot": "Repository pushed 2026-11-24. README describes PC-driven and console-only Seedsow save FS exploits that run kaiHEN on a retail Switch 2 23.0.1; warns of brick risk.",
+  "snapshot": "Repository pushed 2026-12-01. README describes PC-driven and console-only Seedsow save FS exploits that run kaiHEN on a retail Switch 2 23.0.1; warns of brick risk.",
   "license": "No license file at retrieval; cited, not redistributed.",
   "notes": "Switch 2 only; a free-game entry point, but it requires a Switch 2 and a Seedsow save."
 },
@@ -1109,7 +1109,7 @@
   "kind": "repository",
   "url": "https://github.com/ItsNerisma/CivSwitchFS",
   "retrieved_at": "2026-11-25",
-  "snapshot": "Repository pushed 2026-11-24. MIT. Tested on Switch 2 23.0.1 with Civilization VII 1.0.0 physical cartridge; exposes a full fsp-srv handle; includes brick warnings.",
+  "snapshot": "Repository pushed 2026-12-14; safer/deterministic wave commits through 2026-12-14. MIT. Tested on Switch 2 23.0.1 with Civilization VII 1.0.0 physical cartridge; exposes a full fsp-srv handle; includes brick warnings.",
   "license": "MIT; cited, not redistributed.",
   "notes": "Switch 2 only; not a Switch 1 fs package."
 },
@@ -1244,7 +1244,106 @@
   "snapshot": "safari-613-branch at retrieval; 4,624 lines. readTerminal dispatches BigIntTag to readBigInt and BigIntObjectTag to readBigInt plus BigIntObject::create.",
   "license": "LGPL-2.1/BSD-style WebKit license; cited, not redistributed.",
   "notes": "Used to check the public BigInt desync premise; Nintendo's NetFront build is not this source."
+},
+{
+  "id": "switchbrew-23.6.0",
+  "title": "Nintendo Switch Brew: 23.6.0",
+  "publisher": "Nintendo Switch Brew",
+  "kind": "documentation",
+  "url": "https://switchbrew.org/wiki/23.6.0",
+  "retrieved_at": "2026-12-20",
+  "snapshot": "Page retrieved 2026-12-20. Release date 2026-12-10; dauth required 23.6.0 as of about 2026-12-17. FS and Loader KIPs updated; kernel updated; fs now checks for a NUL terminator in the first 0x300 bytes and allows SetCurrentProcess only once.",
+  "license": "Community wiki; cited, not redistributed.",
+  "notes": "Documents further fs hardening after the 23.5.0 PathNormalizer fix, plus the KSession sm-handle mitigation and browser/system-title updates."
+},
+{
+  "id": "switchbrew-fuses",
+  "title": "Nintendo Switch Brew: Fuses",
+  "publisher": "Nintendo Switch Brew",
+  "kind": "documentation",
+  "url": "https://switchbrew.org/wiki/Fuses",
+  "retrieved_at": "2026-12-20",
+  "snapshot": "Anti-downgrade table retrieved 2026-12-20: firmware 23.5.0-23.6.0 expects 25 fuses.",
+  "license": "Community wiki; cited, not redistributed.",
+  "notes": "Confirms that 23.5.0 burned the anti-downgrade fuse and 23.6.0 expects the same count, so a 23.5.0/23.6.0 console cannot return to 23.0.1 normally."
+},
+{
+  "id": "atmosphere-release-1.12.3",
+  "title": "Atmosphère 1.12.3",
+  "publisher": "Atmosphere-NX",
+  "kind": "release",
+  "url": "https://github.com/Atmosphere-NX/Atmosphere/releases/tag/1.12.3",
+  "retrieved_at": "2026-12-20",
+  "snapshot": "Tag 1.12.3, published 2026-12-11; basic support for 23.6.0. The release build was replaced on 2026-12-13 to fix a non-exFAT emuMMC patch failure.",
+  "license": "GPL-2.0; cited, not redistributed.",
+  "notes": "Firmware support only; it does not create an entry point on Mariko."
+},
+{
+  "id": "hekate-release-v6.5.6",
+  "title": "hekate v6.5.6 & Nyx v1.9.5",
+  "publisher": "CTCaer",
+  "kind": "release",
+  "url": "https://github.com/CTCaer/hekate/releases/tag/v6.5.6",
+  "retrieved_at": "2026-12-20",
+  "snapshot": "Published 2026-12-13; latest HOS supported: 23.6.0, emuMMC included.",
+  "license": "GPL-2.0; cited, not redistributed.",
+  "notes": "Supersedes the 6.5.5/23.5.0 ceiling."
+},
+{
+  "id": "gbatemp-23.6.0",
+  "title": "Nintendo Switch 1 & 2 update 23.6.0 has been released",
+  "publisher": "GBAtemp",
+  "kind": "news",
+  "url": "https://gbatemp.net/news/nintendo-switch-1-2-update-23-6-0-has-been-released.687425/",
+  "retrieved_at": "2026-12-20",
+  "snapshot": "Published 2026-12-10. Notes the vague changelog, says the fs exploit is only available at or below 23.0.1, and reports SmileBASIC 4 still works on newer firmware but with patched fs and userland-only homebrew.",
+  "license": "News article; cited, not redistributed.",
+  "notes": "Secondary confirmation of the fs window and the SmileBASIC report; not a method."
+},
+{
+  "id": "bettergaming-switch2-status",
+  "title": "Switch 2 Jailbreak Status: Every Firmware up to 23.6.0",
+  "publisher": "Better Gaming",
+  "kind": "documentation",
+  "url": "https://bettergamingyt.com/switch-2-hack-status",
+  "retrieved_at": "2026-12-20",
+  "snapshot": "Status page updated 2026-12-17. Reports 23.0.1 full kaiHEN until reboot; 23.5.0-23.6.0 fs fixed and only in-game homebrew; new Switch 2 entries BedROP, bedropFS, Jinkies and Seed7; 23.5.0 burns a fuse; no Switch 1 software-only route.",
+  "license": "Third-party status page; cited, not redistributed.",
+  "notes": "Secondary aggregator. Used only for context and cross-checks, not as a primary exploit source."
+},
+{
+  "id": "falsidge-bedrop-repository",
+  "title": "falsidge/bedROP: Minecraft Bedrock switch entrypoint",
+  "publisher": "falsidge",
+  "kind": "repository",
+  "url": "https://github.com/falsidge/bedROP",
+  "retrieved_at": "2026-12-20",
+  "snapshot": "Repository pushed 2026-12-11; releases v1.0.0 (2026-12-05) and v1.1.0 (2026-12-09). Requires a modded Switch with Minecraft and a Switch 2 with Minecraft Bedrock 26.62; installs a payload resource pack over local wireless.",
+  "license": "No license file at retrieval; cited, not redistributed.",
+  "notes": "Switch 2 entrypoint only; Minecraft is paid and the setup needs a second modded console."
+},
+{
+  "id": "bedropfs-kaihen-repository",
+  "title": "kayvzXD/bedropFS-kaihen",
+  "publisher": "kayvzXD",
+  "kind": "repository",
+  "url": "https://github.com/kayvzXD/bedropFS-kaihen",
+  "retrieved_at": "2026-12-20",
+  "snapshot": "Repository created 2026-12-16, pushed 2026-12-17; MIT. Ports the fs race and kaiHEN to the BedROP Minecraft entry on Switch 2 23.0.1; warns of brick risk.",
+  "license": "MIT; cited, not redistributed.",
+  "notes": "Switch 2 only; requires Minecraft Bedrock 1.26.62 (Switch 1 edition), bedROP, and firmware 23.0.1."
+},
+{
+  "id": "bedropLND-nx1-repository",
+  "title": "xiangpenpendexiaoye/bedropLND-nx1",
+  "publisher": "xiangpenpendexiaoye",
+  "kind": "repository",
+  "url": "https://github.com/xiangpenpendexiaoye/bedropLND-nx1",
+  "retrieved_at": "2026-12-20",
+  "snapshot": "Repository created 2026-12-17; MIT. A Switch 1 homebrew app that hosts the BedROP LDN world and delivers the exploit resource pack to a Switch 2; requires a homebrew-enabled Switch 1 and a Switch 2 running Minecraft 1.26.62.",
+  "license": "MIT; cited, not redistributed.",
+  "notes": "Switch 1 is only the host, not the target; it requires CFW on the Switch 1 and does not provide an OLED entry point."
 }
   ],
-  "last_reviewed": "2026-11-25"
+  "last_reviewed": "2026-12-20"
 }
